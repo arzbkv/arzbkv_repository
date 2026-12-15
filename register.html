@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account — @arzbkv shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><script src="js/shop-api.js" defer></script>
+</head>
+<body>
+  <main class="register-page">
+    <section class="register-art">
+      <a class="brand" href="index.html"><span class="brand-mark">A</span><span>@arzbkv<span class="brand-light"> shop</span></span></a>
+      <div class="register-art-copy"><p class="eyebrow">JOIN THE MOVEMENT</p><h1>Your next<br><em>chapter.</em></h1><p>Create an account to make your shopping experience simple and keep your orders connected to you.</p></div>
+      <div class="register-art-foot">SPORTS EQUIPMENT · MADE FOR MOVEMENT</div>
+    </section>
+    <section class="register-panel">
+      <a class="back-link" href="index.html">← Back to the shop</a>
+      <h2>Create your account</h2><p>Just a few details and you're ready to go.</p>
+      <form id="register-form">
+        <label class="form-field"><span>Full name</span><input name="name" type="text" placeholder="Your name" minlength="2" maxlength="80" required></label>
+        <label class="form-field"><span>Email address</span><input name="email" type="email" placeholder="you@example.com" maxlength="120" required></label>
+        <label class="form-field"><span>Password</span><input name="password" type="password" placeholder="At least 8 characters" minlength="8" maxlength="128" required></label>
+        <button class="button button-dark register-submit" id="register-submit" type="submit">Create account <span>↗</span></button>
+        <p class="form-message" id="register-message" role="status"></p>
+      </form>
+      <p class="form-note">This is a classroom demonstration shop. Use a sample email and password, not a password you use for other accounts.</p>
+    </section>
+  </main>
+</body>
+</html>
