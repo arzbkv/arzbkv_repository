@@ -1,4 +1,3 @@
-
 -- @arzbkv shop database
 -- Five-table relational database
 
