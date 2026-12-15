@@ -1,203 +1,174 @@
-# @arzbkv shop — My Online Shop
+# @arzbkv shop  My Online Shop
 
 **Student code:** ____________________  
 **My shop sells:** Sports equipment
 
 A modern, minimalist online shop for practical sports and football training equipment.
 
-## 1. My files
+## 1. Project files
 
 | File | Part | What it does |
 |---|---|---|
-| `index.html` | Frontend | Main shop page: navigation, product collection, search, categories and shopping bag. |
-| `css/style.css` | Frontend | Controls colours, layout, typography, spacing and responsive design. |
-| `js/shop-api.js` | Frontend | Loads products from the API, filters products, manages the shopping bag and sends registration/order requests. |
-| `register.html` | Frontend | Shows the registration form for a new customer. |
-| `server.py` | Backend | Runs the local web server, handles API requests, validates registration and processes orders. |
+| `index.html` | Frontend | Main shop page with navigation, products, search, categories and shopping bag. |
+| `css/style.css` | Frontend | Controls colours, layout, typography and responsive design. |
+| `js/shop-api.js` | Frontend | Loads products, filters products, manages the shopping bag and sends API requests. |
+| `register.html` | Frontend | Registration form for new customers. |
+| `server.py` | Backend | Runs the local server, handles API requests and communicates with the database. |
 | `database.sql` | Database | Creates the five database tables and their relationships. |
-| `shop.db` | Database | SQLite database file containing products, users, orders and other records. It is initialized automatically by `server.py`. |
-| `database.png` | Documentation | Shows the five database tables and their relationships. |
-| `diagram.png` | Documentation | Separate project diagram. |
+| `shop.db` | Database | SQLite database containing the shop's data. Created automatically. |
+| `database.png` | Diagram | Database relationship diagram. |
+| `diagram.png` | Diagram | Project architecture diagram. |
 
-### How to run the shop
+## 2. How to run the shop
 
-1. Install Python 3 if it is not already installed.
+1. Install Python 3.
 2. Open Terminal in the project folder.
 3. Run `python3 server.py`.
 4. Open `http://127.0.0.1:8000` in your browser.
-5. The server initializes the database and inserts sample sports products if the products table is empty.
+5. The server initializes the database and adds sample products if the products table is empty.
 
-## 2. Project architecture diagram
-
-The architecture diagram should show these parts and four labelled arrows:
-
-- **Frontend:** `index.html`, `css/style.css`, `js/shop-api.js`, `register.html`
-- **Backend:** `server.py`
-- **Database:** `database.sql`, `shop.db`
-
-**Arrows:**
-- Frontend → Backend: Request
-- Backend → Database: SQL query
-- Database → Backend: Rows / results
-- Backend → Frontend: Response
-
-**My diagram in words:** The frontend sends a request when a customer opens the shop, registers or places an order. The backend receives the request and uses SQL to read or change information in the database. The database returns the requested results, and the backend sends a response to the frontend.
-
-## 3. Database
+## 3. Database design
 
 My database contains five tables:
 
-1. `products`
-2. `users`
-3. `orders`
-4. `order_items`
-5. `admins`
+### Table 1  products
 
-### Database structure
+Stores the sports equipment available in the shop.
 
-```sql
-Table products {
-  id integer [primary key]
-  name text
-  description text
-  price real
-  category text
-  stock integer
-  image_url text
-  tag text
-}
+- `id`  primary key
+- `name`  product name
+- `description`  product description
+- `price`  product price
+- `category`  product category
+- `stock`  available quantity
+- `image_url`  product image
+- `tag`  product label
 
-Table users {
-  id integer [primary key]
-  name text
-  email text [unique]
-  password_hash text
-  created_at text
-}
+### Table 2  users
 
-Table orders {
-  id integer [primary key]
-  user_id integer [ref: > users.id]
-  status text
-  order_date text
-}
+Stores customer account information.
 
-Table order_items {
-  id integer [primary key]
-  order_id integer [ref: > orders.id]
-  product_id integer [ref: > products.id]
-  quantity integer
-  unit_price real
-}
+- `id`  primary key
+- `name`  customer's name
+- `email`  unique email address
+- `password_hash`  hashed password
+- `created_at`  registration date
 
-Table admins {
-  id integer [primary key]
-  username text [unique]
-  password_hash text
-  created_at text
-}
-```
+### Table 3  orders
 
-### 1. What does each table store?
+Stores the main information about each order.
 
-- **products:** Stores the sports equipment sold in my shop, including its name, description, price, category, available stock and image.
-- **users:** Stores customer account details, including name, unique email, password hash and registration date.
-- **orders:** Stores each order, the customer who placed it, its status and order date.
-- **order_items:** Stores the products included in each order, their quantities and their prices at the time of purchase.
-- **admins:** Stores administrator account information, including username and password hash. The current project does not yet include an administrator login interface.
+- `id`  primary key
+- `user_id`  foreign key referencing `users.id`
+- `status`  order status
+- `order_date`  date of the order
 
-### 2. What is a primary key? Give an example from your tables.
+### Table 4  order_items
 
-A primary key is a column that gives every row a unique identity. For example, `products.id` identifies each product, while `users.id` identifies each customer.
+Stores the individual products included in each order.
 
-### 3. What is a foreign key?
+- `id`  primary key
+- `order_id`  foreign key referencing `orders.id`
+- `product_id`  foreign key referencing `products.id`
+- `quantity`  number of units ordered
+- `unit_price`  product price when the order was placed
 
-A foreign key is a column that connects one table to another table. For example, `orders.user_id` refers to `users.id`. It helps the database connect an order to the customer who placed it.
+### Table 5  admins
 
-### 4. How do the tables connect?
+Stores administrator account information.
 
-- One user can place many orders.
+- `id`  primary key
+- `username`  unique administrator username
+- `password_hash`  hashed password
+- `created_at`  creation date
+
+**Note:** The admins table stores administrator account data. The project does not currently include a complete administrator login or dashboard.
+
+## 4. Database relationships
+
+- One user can have many orders.
 - One order can contain many order items.
 - One product can appear in many order items.
-- The `admins` table is currently independent and has no foreign-key relationship.
+- The `order_items` table connects products with orders.
 
-The `order_items` table connects products and orders. This allows one order to contain multiple products.
+This structure allows one order to contain several different products.
 
-## 4. SQL queries
+## 5. SQL queries
 
 | Task | SQL query |
 |---|---|
 | Show all products | `SELECT * FROM products;` |
 | Show products cheaper than $30 | `SELECT * FROM products WHERE price < 30;` |
-| Show products from cheap to expensive | `SELECT * FROM products ORDER BY price ASC;` |
+| Sort products by price | `SELECT * FROM products ORDER BY price ASC;` |
 | Show all customers | `SELECT * FROM users;` |
 | Show all orders | `SELECT * FROM orders;` |
-| Show products in each order | `SELECT * FROM order_items;` |
-| Show all orders of user 1 | `SELECT * FROM orders WHERE user_id = 1;` |
-| Count all products | `SELECT COUNT(*) FROM products;` |
+| Show all items in an order | `SELECT * FROM order_items WHERE order_id = 1;` |
+| Show orders belonging to user 1 | `SELECT * FROM orders WHERE user_id = 1;` |
 
-The `sample_hash` in any example is placeholder text. The actual Python backend stores a password hash, not a plain-text password.
+### Example: Show the products in each order
 
-## 5. In my words
+```sql
+SELECT
+    orders.id AS order_id,
+    users.name AS customer,
+    products.name AS product,
+    order_items.quantity,
+    order_items.unit_price
+FROM orders
+JOIN users ON orders.user_id = users.id
+JOIN order_items ON orders.id = order_items.order_id
+JOIN products ON order_items.product_id = products.id;
+```
 
-### 1. What does the frontend of my shop do?
+## 6. Understanding the project
 
-The frontend is the part of my shop that customers see and use. It displays sports products, their pictures and prices. Customers can search and filter products, add them to the shopping bag, change quantities and open the registration page.
+### 1. What does the frontend do?
 
-### 2. What does the backend of my shop do?
+The frontend is the part of the shop that customers see and use. It displays products, pictures and prices. Customers can search and filter products, add items to their shopping bag and register an account.
 
-The backend is the part that works behind the website. My `server.py` receives requests from the frontend, checks the information, communicates with the database and sends a response. For example, it creates a customer account or saves an order.
+### 2. What does the backend do?
 
-### 3. Why does my shop need a database?
+The backend works behind the website. My `server.py` receives requests from the frontend, validates information, communicates with the database and sends responses.
 
-My shop needs a database to store information permanently. It stores products, customer accounts, orders, order items and administrator account information. Without a database, the shop would not have a reliable place to keep this information after the program stops.
+### 3. Why does the shop need a database?
 
-### 4. What happens when a user clicks "Register"?
+The database stores information permanently, including products, customer accounts and orders. It allows the shop to keep information even after the server stops.
 
-1. The customer fills in their name, email and password on `register.html`.
-2. JavaScript in `js/shop-api.js` sends this information to the backend.
-3. `server.py` checks that the information meets the validation rules.
-4. The backend creates a password hash and sends an SQL `INSERT` command to the `users` table.
-5. The database saves the new user and returns the new user ID.
-6. The backend sends a success response to the frontend, and the customer sees a welcome message.
+### 4. What happens when a customer registers?
+
+1. The customer enters their name, email and password.
+2. JavaScript sends the information to the backend.
+3. The backend validates the information.
+4. The password is hashed.
+5. The backend inserts the new customer into the `users` table.
+6. The database saves the account and returns its ID.
+7. The frontend displays a welcome message.
 
 ### 5. What happens when a customer places an order?
 
 1. The customer adds products to the shopping bag.
-2. The frontend sends the customer ID and selected products to the backend.
-3. The backend checks whether the customer exists and whether enough stock is available.
+2. The frontend sends the order information to the backend.
+3. The backend checks the customer account and product availability.
 4. A new record is created in the `orders` table.
-5. The products and quantities are saved in the `order_items` table.
-6. The product stock is updated.
-7. The backend sends a confirmation response to the frontend.
+5. Each purchased product is saved in `order_items`.
+6. Product stock is updated.
+7. The backend sends a confirmation to the frontend.
 
-### 6. What was the most difficult part? How did I solve it?
+### 6. What was the most difficult part?
 
-The most difficult part was understanding how the frontend, backend and database communicate. I solved it by separating the project into three parts and testing them one by one. First, I checked that the frontend could load products, then I tested registration and finally I tested how orders are saved in the database.
+The most difficult part was understanding how the frontend, backend and database communicate. I solved this by separating the project into three parts and testing them individually. I tested product loading, registration and order placement.
 
----
+## 7. Extra feature  Shopping bag
 
-## 6. Extra feature
+My extra feature is the shopping bag. Customers can add products, increase or decrease quantities and see the subtotal before placing an order.
 
-My extra feature is the shopping bag. A customer can add products, increase or decrease quantities and see the subtotal before placing an order. The bag is saved in the browser's local storage, so it remains after refreshing the page.
+The shopping bag is saved in the browser's local storage, so its contents remain after refreshing the page.
 
-## 7. Important project notes
+## 8. Important project notes
 
-- The shop is a classroom demonstration, not a real commercial store.
-- Product photos are loaded from Unsplash, so an internet connection is needed for those photos.
-- Customer passwords are hashed by the backend before storage.
-- The database uses five tables connected through primary and foreign keys.
-- The shopping bag is stored in browser local storage.
-- The current registration system checks the email's format but does not verify that the email inbox exists.
-- The administrator table exists, but a complete administrator dashboard has not been implemented.
-- The assignment requires at least five GitHub commits with clear messages.
-
-### Suggested commit sequence
-
-1. `Create shop homepage structure`
-2. `Add responsive premium shop styling`
-3. `Add product catalogue and shopping bag`
-4. `Create registration and Python API`
-5. `Add SQLite database and project README`
-6. `Upgrade database to five-table structure`
-7. `Update database relationship diagram`
+- This is a classroom demonstration, not a commercial online store.
+- Product photos are loaded from Unsplash and require an internet connection.
+- Customer passwords are hashed before being stored.
+- The database uses five tables.
+- The project uses Python's standard library and SQLite.
+- The administrator table exists, but an administrator dashboard has not been implemented.
